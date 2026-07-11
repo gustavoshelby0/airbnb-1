@@ -49,6 +49,54 @@ Contar todos os nomes distintos que aparecem na coluna região.
 Encontrar o valor máximo da coluna que contém os valores dos aluguéis.
 
 
+Prt Referente as Consultas em Py que fiz para chegar no resultado do 1 Entregavel
+
+
+import pandas as pd
+import numpy as np
+
+data = pd.read_csv('/content/AB_NYC_2019.csv')
+
+
+# Qual é o valor médio do aluguel na cidade de New York?
+1 Colunas que mostra o aluguel
+2 Calcular a media dessa coluna
+
+
+preco_aluguel =data.loc[:,'price']
+np.mean ('O preco medio do aluguel e: 'preco_aluguel)
+
+[np.float64(152.7206871868289)]
+
+
+
+
+
+## Contar todos os nomes distintos que aparecem na coluna regia
+1 Selecionaar a coluna regiao
+2 Mostrar apenas os nomes nao repetidos (unicos)
+
+
+data.head()
+
+regiao = data.loc[:, 'neighbourhood_group']
+
+pd.unique(regiao)
+
+[array(['Brooklyn', 'Manhattan', 'Queens', 'Staten Island', 'Bronx'],dtype=object)]
+
+
+
+# Encontrar o valor máximo da coluna que contém os valores dos aluguéis.
+
+1. Selecionar as colunas alugueis
+2. Encontrar o valor maximo dessa coluna
+
+preco_aluguel= data.loc[:, 'price']
+
+np.max(preco_aluguel)
+
+[10000]
 
 
 # Entregavel do 1 Problema de Negocio referente a 1 Pergunta CEO
@@ -71,3 +119,8 @@ segue abaixo as respostas das perguntas de negocio solicitadas, referentes a exp
 ### Qual é o valor do aluguel diário mais caro da cidade de New York?
 
 R: o valor do aluguel mais caro e de U$`10.000`
+
+
+
+
+
