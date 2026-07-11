@@ -1,126 +1,155 @@
-# Análise de Expansao do Airbnb pr New York
+# Análise da Expansão do Airbnb para New York
 
-O Projeto em si. foi criado para o (Gustavo Shelby) estudar Python. mais percebeu que poderia documentar o mesmo para entrega-lo no github com uma analise execultiva como normalmente ja faz
+Este projeto foi criado inicialmente para que Gustavo Shelby estudasse Python. Durante o desenvolvimento, ele percebeu que poderia documentar todo o processo e publicá-lo no GitHub, acompanhando o projeto com uma análise executiva, como costuma fazer em seus trabalhos.
 
+---
 
 ## Data Analyst LLM
 
-
-📥 **Baixe a apresentação estilo Power BI em HTML:**
+📥 **Baixe a apresentação em HTML no estilo Power BI:**  
 [Clique aqui para acessar o arquivo](https://drive.google.com/file/d/1te10kq_6a4w7B1Pds4aE0n1yGabyuLFs/view?usp=sharing)
 
-📥 **Baixe a apresentação executiva em HTML:**
+📥 **Baixe a apresentação executiva em HTML:**  
 [Clique aqui para acessar o arquivo](https://drive.google.com/file/d/1c7Y8vviya9ctTxnJ6C08U-wtn6NrQJtW/view?usp=sharing)
 
-
-
+---
 
 # Problema de Negócio
 
-**A expansao do airbnb para a city de New York**
+## Expansão do Airbnb para a cidade de New York
 
-Depois de uma boa preparação, você prestou o processo seletivo para trabalhar na renomada empresa de aluguel de espaços, chamada Airbnb.
+Após uma boa preparação, você participou do processo seletivo para trabalhar na renomada empresa de aluguel de imóveis Airbnb.
 
-Após a primeira semana de integração, você se junta ao time de cientistas de dados da empresa, com foco na expansão da atuação na cidade de New York, Estados Unidos.
+Depois da primeira semana de integração, você passou a fazer parte do time de cientistas de dados da empresa, com foco na expansão da atuação na cidade de New York, Estados Unidos.
 
-Esse projeto de expansão é muito importante para a Airbnb, mas também muito arriscado. Qualquer decisão errada por parte do CEO pode levar a empresa a ter um enorme prejuízo.
+Esse projeto de expansão é extremamente importante para o Airbnb, mas também bastante arriscado. Qualquer decisão equivocada por parte do CEO pode gerar um grande prejuízo para a empresa.
 
-Para diminuir o risco desse projeto, o seu chefe pediu que você auxiliasse o CEO da empresa, utilizando dados para responder a algumas perguntas que o ajudarão a tomar melhores decisões comerciais e de marketing.
+Para reduzir esse risco, seu gestor solicitou que você utilizasse os dados disponíveis para responder a algumas perguntas que auxiliarão o CEO na tomada de decisões comerciais e de marketing.
 
-As primeiras perguntas que você recebeu são as seguintes:
+As primeiras perguntas recebidas foram:
 
 - Qual é o valor médio do aluguel na cidade de New York?
-- Quais são os nomes das regiões que existem na cidade de New York?
+- Quais são as regiões existentes na cidade de New York?
 - Qual é o valor do aluguel diário mais caro da cidade de New York?
 
+---
 
-## Planejamento do Processo
+# Planejamento do Processo
 
-- Quais são os passos para encontrar as respostas?
+## Quais são os passos para encontrar as respostas?
 
-### 1 Coletar um conjunto de dados (planilha de dados)
+### 1. Coletar um conjunto de dados
+
+Dataset utilizado:
 
 https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data
 
-### 2 Manipular esses dados
+### 2. Manipular os dados
 
-Calcular a média de todos os valores de aluguel da cidade de New York.
-Contar todos os nomes distintos que aparecem na coluna região.
-Encontrar o valor máximo da coluna que contém os valores dos aluguéis.
+- Calcular a média dos valores de aluguel da cidade de New York.
+- Identificar todas as regiões distintas presentes na base de dados.
+- Encontrar o maior valor da coluna de preços dos aluguéis.
 
+---
 
-Prt Referente as Consultas em Py que fiz para chegar no resultado do 1 Entregavel
+# Parte referente às consultas em Python utilizadas para chegar ao resultado do primeiro entregável
 
-
+```python
 import pandas as pd
 import numpy as np
 
 data = pd.read_csv('/content/AB_NYC_2019.csv')
+```
 
+## Qual é o valor médio do aluguel na cidade de New York?
 
-# Qual é o valor médio do aluguel na cidade de New York?
-1 Colunas que mostra o aluguel
-2 Calcular a media dessa coluna
+**Passos:**
 
+1. Selecionar a coluna que contém os preços dos aluguéis.
+2. Calcular a média dessa coluna.
 
-preco_aluguel =data.loc[:,'price']
-np.mean ('O preco medio do aluguel e: 'preco_aluguel)
+```python
+preco_aluguel = data.loc[:, 'price']
 
-[np.float64(152.7206871868289)]
+np.mean(preco_aluguel)
+```
 
+Resultado:
 
+```python
+152.7206871868289
+```
 
+---
 
+## Contar todos os nomes distintos que aparecem na coluna de regiões
 
-## Contar todos os nomes distintos que aparecem na coluna regia
-1 Selecionaar a coluna regiao
-2 Mostrar apenas os nomes nao repetidos (unicos)
+**Passos:**
 
+1. Selecionar a coluna das regiões.
+2. Exibir apenas os valores únicos.
 
-data.head()
-
+```python
 regiao = data.loc[:, 'neighbourhood_group']
 
 pd.unique(regiao)
+```
 
-[array(['Brooklyn', 'Manhattan', 'Queens', 'Staten Island', 'Bronx'],dtype=object)]
+Resultado:
 
+```python
+array(['Brooklyn', 'Manhattan', 'Queens', 'Staten Island', 'Bronx'], dtype=object)
+```
 
+---
 
-# Encontrar o valor máximo da coluna que contém os valores dos aluguéis.
+## Encontrar o valor máximo da coluna que contém os preços dos aluguéis
 
-1. Selecionar as colunas alugueis
-2. Encontrar o valor maximo dessa coluna
+**Passos:**
 
-preco_aluguel= data.loc[:, 'price']
+1. Selecionar a coluna dos preços.
+2. Encontrar o maior valor.
+
+```python
+preco_aluguel = data.loc[:, 'price']
 
 np.max(preco_aluguel)
+```
 
-[10000]
+Resultado:
 
+```python
+10000
+```
 
-# Entregavel do 1 Problema de Negocio referente a 1 Pergunta CEO
+---
+
+# Primeiro Entregável — Resposta ao CEO
 
 ## Entregável
-Ola, CEO, espero que esse email o encontre bem.
 
-Meu nome e Gustavo, sou cientista de dados do time de expansao
+Olá, CEO.
 
-segue abaixo as respostas das perguntas de negocio solicitadas, referentes a expansao de New York
+Espero que este e-mail o encontre bem.
+
+Meu nome é Gustavo e faço parte do time de Ciência de Dados responsável pelo projeto de expansão.
+
+Abaixo seguem as respostas às perguntas de negócio solicitadas referentes à expansão do Airbnb para a cidade de New York.
 
 ### Qual é o valor médio do aluguel na cidade de New York?
 
-`R: O valor medio do aluguel e de U$152.72`
+**Resposta:** O valor médio do aluguel é de **US$ 152,72**.
 
-### Quais são os nomes das regiões que existem na cidade de New York?
+### Quais são as regiões existentes na cidade de New York?
 
-`R: 'Brooklyn', 'Manhattan', 'Queens', 'Staten Island', 'Bronx'`
+**Resposta:**
+
+- Brooklyn
+- Manhattan
+- Queens
+- Staten Island
+- Bronx
 
 ### Qual é o valor do aluguel diário mais caro da cidade de New York?
 
-R: o valor do aluguel mais caro e de U$`10.000`
-
-
-
-
-
+**Resposta:** O maior valor encontrado foi de **US$ 10.000**.
