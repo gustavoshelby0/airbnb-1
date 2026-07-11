@@ -184,7 +184,73 @@ https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data
 * Desenhar um histograma para mostrar a quantidade de apartamentos em cada faixa de valor do aluguel.
 * Desenhar um histograma para mostrar a quantidade de apartamentos em cada faixa de número de reviews.
 
----
+
+
+# Ciclo 2 Respondendo as Perguntas do CEO Air Bnb
+
+
+# importei a biblioteca do pandas, para ultilizar o read_csv para fazer o uploud do dataframe
+import pandas as pd
+# armazenei o dataframe que antes era chamado de 'AB_NYC_2019' na variavel dados. ali agora e o local que eu posso fazer a consulta dos dados
+dados = pd.read_csv('/content/AB_NYC_2019.csv')
+# estou vendo quais colunas e linhas tem no dataframe agora chamado de dados ultilizando o print(dados)
+print(dados)
+
+
+
+Quais são as categorias de imóveis cadastradas na base de dados da cidade de New York?
+
+1.Selecionar a coluna "room_type"
+2.Contagem unicas dos valores
+
+# importei a biblioteca do numpy
+import numpy as np
+# selecionei toda a coluna de 'room_type' e armazenei na variavel room_type_unique
+room_type_unique = dados.loc[:,'room_type']
+# usei o unique para ver todas as linhas unicas da coluna room-type, nao precisou do len porque aqui sao str
+np.unique(room_type_unique)
+
+[array(['Entire home/apt', 'Private room', 'Shared room'], dtype=object)]
+
+
+
+Quantos usuários (hosts) únicos estão cadastrados na base de dados da cidade de New York?
+1.Selecione toda a coluna de host_id
+2.faca um unique na host_id
+3.crie uma variavel chamada de host_id_unique para guardar os valores unicos de host_id
+4. use o len para contar quantos host_id_unique existem na base
+
+# importei a biblioteca do numpy
+import numpy as np
+# ultilizei o iloc para me localizar dentro do dataframe
+dados.loc[:,'host_id']
+# usei o loc para me mostrar todos os valores da coluna host_id, e armazenei na variavel (host_id_unique)
+host_id_unique = dados.loc[:,'host_id']
+# usei o unique para fazer a contagem distinta dos valores dos host_id que sao = id do dono do imovel
+np.unique(host_id_unique)
+# usei o len para fazer a contagem dos valores
+len(host_id_unique)
+
+[48895]
+
+
+Como é a variação dos preços dos imóveis em New York?
+1.calcular o devio padrao em torno de precos dos imoveis
+2.
+3.
+
+#selecionar as colunas e linhas
+
+price = dados.iloc[:,:]
+
+
+
+
+
+
+
+
+
 
 # Entregável
 
